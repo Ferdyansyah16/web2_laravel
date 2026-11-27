@@ -65,7 +65,19 @@ class ProductController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $request->validate([
+            'Judul_buku' => 'required|string|max:255',
+            'Penulis' => 'required|string|max:255',
+            'Penerbit' => 'required|string|max:255',
+            'Tahun_terbit' => 'required|integer',
+            'Kategori' => 'required|string|max:255',
+            'Deskripsi' => 'required|string',
+        ]);
+
+        $product = \App\Models\Product::findOrFail($id);
+        $product->update($request->all());
+
+        return redirect()->route('products.index')->with('success', 'Barang Berhasil Diupdate.');
     }
 
     /**
@@ -73,6 +85,9 @@ class ProductController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $product = \App\Models\Product::findOrFail($id);
+        $product->delete();
+
+        return redirect()->route('products.index')->with('success', 'Barang Berhasil Dihapus.');
     }
 }
